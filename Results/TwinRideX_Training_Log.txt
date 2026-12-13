@@ -1,0 +1,15 @@
+run('AI_Model/train_twinridex_ai.m')
+
+===== TWINRIDE-X AI MODEL TRAINING =====
+
+Training comfort regression model...
+Training road classification model...
+
+===== AI MODEL PERFORMANCE =====
+Regression RMSE: 0.013882 m/s^2
+Regression R2: 0.9975
+Classification Accuracy: 100.00 %
+
+AI models saved successfully.
+===== MODEL TRAINING COMPLETED =====
+diary off

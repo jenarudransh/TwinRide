@@ -1,0 +1,19 @@
+run('AI_Model/generate_ai_dataset.m')
+
+===== TWINRIDE-X AI DATASET GENERATION =====
+Generated 50 / 400 scenarios
+Generated 100 / 400 scenarios
+Generated 150 / 400 scenarios
+Generated 200 / 400 scenarios
+Generated 250 / 400 scenarios
+Generated 300 / 400 scenarios
+Generated 350 / 400 scenarios
+Generated 400 / 400 scenarios
+
+Dataset dimensions: 400 rows x 23 columns
+
+===== DATASET GENERATION COMPLETED =====
+Total scenarios: 400
+Features: 21
+Dataset saved successfully.
+diary off

@@ -1,0 +1,13 @@
+*.asv
+*.autosave
+*.m~
+*.slxc
+*.mexw64
+*.mexw32
+slprj/
+codegen/
+Documentation/
+logs/
+reports/
+.DS_Store
+Thumbs.db

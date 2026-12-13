@@ -1,0 +1,61 @@
+run('TwinRideX_Final_Integration.m')
+
+========================================
+       TWINRIDE-X FINAL INTEGRATION
+========================================
+
+Project root: C:\LTTS Techgium 2026\TwinRideX
+
+[1/6] Preparing vehicle simulation...
+TwinRide-X parameters loaded successfully.
+         ms: 300
+         mu: 40
+         ks: 18000
+         cs: 1500
+         kt: 200000
+         ct: 0
+    t_start: 0
+      t_end: 10
+         dt: 1.0000e-03
+          t: [10001×1 double]
+         x0: [4×1 double]
+
+TwinRide-X Simulink workspace initialized.
+Road profile: bump
+Road input and vehicle parameters initialized.
+
+[2/6] Running quarter-car simulation...
+Simulink execution successful.
+
+[3/6] Extracting vehicle signals...
+Extracted 625 valid samples.
+
+[4/6] Loading trained AI models...
+Classification model loaded.
+Regression model loaded.
+
+[5/6] Extracting AI features...
+[Warning: Parameter ct not found. Using nominal value.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('TwinRideX_Final_Integration>getTwinRideParameter', 'C:\LTTS Techgium 2026\TwinRideX\TwinRideX_Final_Integration.m', 342)" style="font-weight:bold">TwinRideX_Final_Integration>getTwinRideParameter</a> (<a href="matlab: opentoline('C:\LTTS Techgium 2026\TwinRideX\TwinRideX_Final_Integration.m',342,0)">line 342</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('TwinRideX_Final_Integration', 'C:\LTTS Techgium 2026\TwinRideX\TwinRideX_Final_Integration.m', 181)" style="font-weight:bold">TwinRideX_Final_Integration</a> (<a href="matlab: opentoline('C:\LTTS Techgium 2026\TwinRideX\TwinRideX_Final_Integration.m',181,0)">line 181</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'C:\Program Files\MATLAB\R2026a\toolbox\matlab\lang\run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\matlab\lang\run.m',100,0)">line 100</a>)] 
+
+Running AI road classification...
+Running AI comfort regression...
+
+========================================
+          TWINRIDE-X AI RESULTS
+========================================
+Predicted Road Condition: Smooth
+Predicted Body Acceleration RMS: 0.22009 m/s^2
+
+Regression RMSE: 0.013882
+Regression R2: 0.9975
+Classification Accuracy: 100.00 %
+
+========================================
+      INTEGRATION COMPLETED
+========================================
+Dashboard saved in Results folder.
+Final results saved successfully.
+diary off
