@@ -3,7 +3,15 @@
 % Simulink + Sensor Features + AI Classification + AI Regression
 
 clc;
-close all;
+
+% Get road profile selected in the app
+if evalin('base', "exist('selectedRoadProfile','var')")
+    roadType = evalin('base', 'selectedRoadProfile');
+else
+    roadType = 'bump';
+end
+
+fprintf('Selected road profile: %s\n', roadType);
 
 fprintf('\n========================================\n');
 fprintf('       TWINRIDE-X FINAL INTEGRATION\n');
@@ -53,7 +61,16 @@ end
 addpath(matlabFolder);
 addpath(simFolder);
 
-[road_ts, ms, mu, ks, cs, kt, Tsim] = prepare_simulink();
+% Read road profile selected in App Designer
+if evalin('base', "exist('selectedRoadProfile','var')")
+    roadType = evalin('base', 'selectedRoadProfile');
+else
+    roadType = 'bump';
+end
+
+% Prepare selected road input
+[road_ts, ms, mu, ks, cs, kt, Tsim] = ...
+    prepare_simulink(roadType);
 
 fprintf('Road input and vehicle parameters initialized.\n');
 
@@ -231,8 +248,22 @@ fprintf('Classification Accuracy: %.2f %%\n', ...
 
 %% 9. GENERATE FINAL VISUALIZATION
 
-figure('Name','TwinRide-X Final Monitoring Dashboard', ...
-    'Color','w','Position',[100 100 1100 700]);
+%% SAVE DASHBOARD WITHOUT DISPLAYING FIGURE
+
+fig = figure('Visible','off', ...
+    'Name','TwinRide-X Dashboard', ...
+    'NumberTitle','off');
+
+% KEEP YOUR EXISTING FOUR-PANEL SUBPLOT AND PLOTTING CODE HERE
+
+dashboardPath = fullfile(rootDir, 'Results', ...
+    'TwinRideX_Final_Dashboard.png');
+
+saveas(fig, dashboardPath);
+
+close(fig);
+
+fprintf('Dashboard saved without opening a separate window.\n');
 
 t = (0:numel(bodyAcc)-1)';
 

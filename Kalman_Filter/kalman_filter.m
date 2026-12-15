@@ -1,7 +1,6 @@
 
 %% TWINRIDE-X - PHASE 3: KALMAN FILTER
 clc;
-close all;
 
 fprintf('\n===== TWINRIDE-X PHASE 3 =====\n');
 
